@@ -17,7 +17,7 @@ function Repositorio() {
 
     });
 
-    // Salva no localStorage sempre que "repositorios" mudar
+    // Salva automaticamente no localStorage sempre que a lista mudar (adição ou exclusão)
     useEffect(() => {
         localStorage.setItem('@githubExplorer:repositorios', JSON.stringify(repositorios));
     }, [repositorios]);
@@ -66,6 +66,17 @@ function Repositorio() {
         }
     }
 
+    // Remove o repositório pelo ID
+    function handleDeleteRepo(id) {
+        //Cria uma nova lista mantendo apenas os repositórios com ID diferente do que foi clicado
+        const listaAtualizada = repositorios.filter((repo) => repo.id !== id);
+
+        //Atualiza p estado (e o useEffect salva no localStorage automaticamente)
+        setRepositorios(listaAtualizada);
+
+    }
+
+
     return (
         <div className="container">
             <h1>Meus Repositórios</h1>
@@ -107,6 +118,13 @@ function Repositorio() {
                         >
                             Acessar no GitHub
                         </a>
+
+                        <button
+                            type="button"
+                            onClick={() => handleDeleteRepo(repo.id)}
+                        >
+                            Excluir
+                        </button>
                     </div>
                 ))}
             </div>
