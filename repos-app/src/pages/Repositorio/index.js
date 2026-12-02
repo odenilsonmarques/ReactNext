@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
-
+import { Link } from 'react-router-dom';
+import { FaArrowLeft, FaPlus, FaStar, FaCodeBranch, FaTrash } from 'react-icons/fa';
 import api from '../../services/api';
+import './styles.css';
 
 function Repositorio() {
     //Guarda o texto que o usuário digita no input
@@ -78,12 +80,18 @@ function Repositorio() {
 
 
     return (
-        <div className="container">
-            <h1>Meus Repositórios</h1>
-            <p>Adicione repositórios no formato <strong>usuario/repositorio</strong></p>
+        <div className="repo-page-container">
+            <Link to="/" className="back-link">
+                <FaArrowLeft size={14} />
+                Voltar para a busca de usuários
+            </Link>
+            <header className="repo-page-header">
+                <h1>Meus Repositórios</h1>
+                <p>Adicione repositórios no formato <strong>usuario/repositorio</strong></p>
+            </header>
 
             {/* Conectamos a função handleSubmit a este formulario  */}
-            <form onSubmit={handleSubmit}>
+            <form className="add-repo-form" onSubmit={handleSubmit}>
                 <input
                     type="text"
                     placeholder="Ex: facebook/react"
@@ -92,39 +100,61 @@ function Repositorio() {
                 />
 
                 <button type="submit">
+                    <FaPlus size={14} />
                     Adicionar
                 </button>
             </form>
 
             {/* LIat de card dos repositórios adicionados */}
-            <div className="cards-container">
+            <div className="cards-grid">
                 {repositorios.map((repo) => (
-                    <div key={repo.id} className="card">
-                        <img
-                            src={repo.owner.avatar_url}
-                            alt={repo.owner.login}
-                            width="50"
-                        />
-                        <h3>{repo.full_name}</h3>
-                        <p>{repo.description || 'Sem descrição informada'}</p>
-                        <p>
-                            Estrelas: {repo.stargazers_count} | Forks: {repo.forks_count}
-                        </p>
+                    <div key={repo.id} className="repo-card">
+                        <div>
+                            <div className="card-header">
+                                <img
+                                    src={repo.owner.avatar_url}
+                                    alt={repo.owner.login}
+                                />
+                                <h3>{repo.full_name}</h3>
+                            </div>
 
-                        <a
-                            href={repo.html_url}
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            Acessar no GitHub
-                        </a>
+                            <p className="card-description">
+                                {repo.description || 'Sem descrição informada'}
+                            </p>
+                        </div>
 
-                        <button
-                            type="button"
-                            onClick={() => handleDeleteRepo(repo.id)}
-                        >
-                            Excluir
-                        </button>
+                        <div>
+                            <div className="card-metrics">
+                                <span>
+                                    <FaStar color="#e3b341" />
+                                    {repo.stargazers_count}
+                                </span>
+                                <span>
+                                    <FaCodeBranch />
+                                    {repo.forks_count}
+                                </span>
+                            </div>
+
+                            <div className="card-actions">
+                                <a
+                                    href={repo.html_url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="btn-github"
+                                >
+                                    Acessar no GitHub
+                                </a>
+
+                                <button
+                                    type="button"
+                                    className="btn-delete"
+                                    title="Excluir repositório"
+                                    onClick={() => handleDeleteRepo(repo.id)}
+                                >
+                                    <FaTrash size={14} />
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 ))}
             </div>

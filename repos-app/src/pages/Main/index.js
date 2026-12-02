@@ -1,10 +1,10 @@
 // O useState é um Hook do React que permite criar e controlar estados dentro de componentes funcionais.
 import { useState } from "react";
-
+import { Link } from "react-router-dom";
+import { FaGithub, FaSearch } from "react-icons/fa";
 //importamos nossa instância do Axios.
 import api from '../../services/api';
-
-import {Link} from 'react-router-dom';
+import './styles.css';
 
 
 function Main() {
@@ -73,13 +73,20 @@ function Main() {
 
     // JSX responsável por renderizar a interface da página.
     return (
-        <div className="container">
-            <h1>GitHub Explorer</h1>
-            <Link to="/repositorio">Ir para Meus Repositórios</Link>
+        <div className="main-container">
+            <header className="main-header">
+                <h1>
+                    <FaGithub size={28} />
+                    GitHub Explorer
+                </h1>
+                <Link to="/repositorio" className="nav-link">
+                    Meus Repositórios
+                </Link>
+            </header>
 
-            <p>Pesquise usuários e explore seus repositórios</p>
+            <p className="subtitle">Pesquise usuários e explore seus repositórios</p>
 
-            <form onSubmit={handleSubmit}>
+            <form className="search-form" onSubmit={handleSubmit}>
                 <input
                     type="text"
                     placeholder="Digite o nome do usuário"
@@ -89,58 +96,57 @@ function Main() {
                 />
 
                 <button type="submit">
+                    <FaSearch size={14} />
                     Pesquisar
                 </button>
             </form>
 
             {/* Exibe os dados somente quando existir um usuário encontrado */}
             {usuarioEncontrado && (
-                <div>
+                <div className="profile-card">
 
                     <img
                         src={usuarioEncontrado.avatar_url}
                         alt="Avatar do usuário"
-                        width="100"
                     />
 
-                    <h2>{usuarioEncontrado.name || usuarioEncontrado.login}</h2>
-
-                    <p>Login: {usuarioEncontrado.login}</p>
-
-                    <p>Biografia: {usuarioEncontrado.bio || 'Não informada'}</p>
-
-                    <p>
-                        Repositórios públicos: {usuarioEncontrado.public_repos}
-                    </p>
-
-                    <a
-                        href={usuarioEncontrado.html_url}
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        Acessar perfil no GitHub
-                    </a>
-
+                    <div className="profile-info">
+                        <h2>{usuarioEncontrado.name || usuarioEncontrado.login}</h2>
+                        <p className="profile-login">@{usuarioEncontrado.login}</p>
+                        <p className="profile-bio">{usuarioEncontrado.bio || 'Não informada'}</p>
+                        <div className="profile-stats">
+                            <span>Repositórios públicos: <strong>{usuarioEncontrado.public_repos}</strong></span>
+                            <a
+                                href={usuarioEncontrado.html_url}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                Acessar perfil no GitHub
+                            </a>
+                        </div>
+                    </div>
                 </div>
             )}
 
 
             {/* Exibe a lista somente se houver pelo menos 1 repositório no array */}
             {repositorio.length > 0 && (
-                <div>
+                <div className="repos-section">
                     <h3>Repositórios ({repositorio.length})</h3>
 
-                    <ul>
+                    <ul className="repos-list">
                         {repositorio.map((repo) => (
-                            <li key={repo.id}>
-                                <strong>{repo.name}</strong>
-                                <p>{repo.description || 'Sem descrição'}</p>
+                            <li key={repo.id} className="repo-item">
+                                <div>
+                                    <strong>{repo.name}</strong>
+                                    <p>{repo.description || 'Sem descrição'}</p>
+                                </div>
                                 <a
                                     href={repo.html_url}
                                     target="_blank"
                                     rel="noreferrer"
                                 >
-                                    Ver código no GitHub
+                                    Ver código
                                 </a>
                             </li>
                         ))}

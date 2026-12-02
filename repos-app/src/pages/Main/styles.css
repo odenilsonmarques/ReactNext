@@ -1,0 +1,188 @@
+.main-container {
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.main-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 26px;
+  color: #f0f6fc;
+}
+
+.nav-link {
+  background-color: #21262d;
+  border: 1px solid #30363d;
+  color: #58a6ff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.nav-link:hover {
+  background-color: #30363d;
+}
+
+.subtitle {
+  color: #8b949e;
+  margin-bottom: 24px;
+  font-size: 15px;
+}
+
+/* Formulário de busca */
+.search-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.search-form input {
+  flex: 1;
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 12px 16px;
+  color: #f0f6fc;
+  font-size: 15px;
+}
+
+.search-form input:focus {
+  border-color: #58a6ff;
+}
+
+.search-form button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #238636;
+  border: none;
+  border-radius: 6px;
+  padding: 0 20px;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  transition: background-color 0.2s;
+}
+
+.search-form button:hover {
+  background-color: #2ea043;
+}
+
+/* Card do Perfil */
+.profile-card {
+  display: flex;
+  gap: 20px;
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+.profile-card img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid #30363d;
+}
+
+.profile-info h2 {
+  color: #f0f6fc;
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.profile-login {
+  color: #8b949e;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.profile-bio {
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.profile-stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  color: #8b949e;
+}
+
+.profile-stats a {
+  color: #58a6ff;
+  font-weight: 500;
+}
+
+.profile-stats a:hover {
+  text-decoration: underline;
+}
+
+/* Lista de Repositórios */
+.repos-section h3 {
+  color: #f0f6fc;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.repos-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.repo-item {
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  transition: border-color 0.2s;
+}
+
+.repo-item:hover {
+  border-color: #58a6ff;
+}
+
+.repo-item strong {
+  color: #58a6ff;
+  font-size: 16px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.repo-item p {
+  color: #8b949e;
+  font-size: 14px;
+}
+
+.repo-item a {
+  background-color: #21262d;
+  border: 1px solid #30363d;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.repo-item a:hover {
+  background-color: #30363d;
+}
