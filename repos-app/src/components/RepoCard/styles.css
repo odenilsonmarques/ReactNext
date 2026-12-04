@@ -1,0 +1,104 @@
+/* Estilos isolados do componente RepoCard.
+   Manter este CSS separado facilita a manutenção visual do card e permite reutilizá-lo em outras páginas sem conflito de classes. */
+
+.repo-card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.repo-card:hover {
+    transform: translateY(-3px);
+    border-color: #58a6ff;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.card-header img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #30363d;
+}
+
+.card-header h3 {
+    color: #f0f6fc;
+    font-size: 16px;
+    word-break: break-word;
+}
+
+.card-description {
+    color: #8b949e;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+.card-metrics {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    color: #8b949e;
+    margin-bottom: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #21262d;
+}
+
+.card-metrics span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-github {
+    flex: 1;
+    text-align: center;
+    background-color: #21262d;
+    border: 1px solid #30363d;
+    color: #c9d1d9;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.btn-github:hover {
+    background-color: #30363d;
+    color: #ffffff;
+}
+
+.btn-delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border: 1px solid #30363d;
+    color: #f85149;
+    padding: 8px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-delete:hover {
+    background-color: rgba(248, 81, 73, 0.15);
+    border-color: #f85149;
+}
